@@ -28,7 +28,17 @@
         <a href="{% url 'home' %}#products">Nos produits</a>
     </nav>
 
+    <div class="header-actions">
+    <a href="{% url 'cart_detail' %}"
+       class="nav-button cart-link"
+       title="Voir mon panier"
+       aria-label="Voir mon panier">
+        <span aria-hidden="true">🛒</span>
+        <span>Panier</span>
+    </a>
+
     <a href="{% url 'home' %}" class="nav-button">Retour</a>
+</div>
 </header>
 
 <main class="detail-container">

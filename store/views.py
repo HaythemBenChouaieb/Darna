@@ -533,3 +533,33 @@ def payment_notification(request):
         return HttpResponse(status=400)
 
     return HttpResponse(status=200)
+
+
+
+
+def signup(request):
+    from django.contrib.auth import login
+    from .forms import CustomerRegistrationForm
+
+    if request.user.is_authenticated:
+        return redirect("home")
+
+    if request.method == "POST":
+        form = CustomerRegistrationForm(request.POST)
+
+        if form.is_valid():
+            user = form.save()
+            login(request, user)
+            messages.success(
+                request,
+                "Votre compte a été créé avec succès."
+            )
+            return redirect("home")
+    else:
+        form = CustomerRegistrationForm()
+
+    return render(
+        request,
+        "registration/signup.html",
+        {"form": form}
+    )

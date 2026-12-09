@@ -19,7 +19,32 @@
         <a href="#products">Nos produits</a>
     </nav>
 
-    <a href="#products" class="nav-button">Découvrir</a>
+   <a href="{% url 'cart_detail' %}"
+   class="nav-button cart-link"
+   title="Voir mon panier"
+   aria-label="Voir mon panier">
+    <span aria-hidden="true">🛒</span>
+    <span>Panier</span>
+</a>
+
+{% if user.is_authenticated %}
+    <span>Bonjour, {{ user.username }}</span>
+
+    <form method="post" action="{% url 'logout' %}" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit" class="nav-button">
+            Déconnexion
+        </button>
+    </form>
+{% else %}
+    <a href="{% url 'login' %}" class="nav-button">
+        Connexion
+    </a>
+
+    <a href="{% url 'signup' %}" class="nav-button">
+        Créer un compte
+    </a>
+{% endif %}
 </header>
 
 <main>

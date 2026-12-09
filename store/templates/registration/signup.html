@@ -1,0 +1,113 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Créer un compte | Darna</title>
+    <link rel="stylesheet" href="{% static 'store/style.css' %}">
+    <style>
+        .auth-container {
+            max-width: 480px;
+            margin: 70px auto;
+            padding: 35px;
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,.06);
+        }
+        .auth-container h1 {
+            color: #173d32;
+            margin-bottom: 10px;
+        }
+        .auth-description {
+            color: #777b73;
+            margin-bottom: 25px;
+        }
+        .auth-form label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: 600;
+        }
+        .auth-form input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+        .auth-form ul {
+            margin: 8px 0 15px 20px;
+            color: #777b73;
+            font-size: 13px;
+        }
+        .auth-button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 14px;
+            border: 0;
+            border-radius: 6px;
+            background: #173d32;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .auth-button:hover { background: #245c4c; }
+        .auth-link {
+            margin-top: 22px;
+            text-align: center;
+        }
+        .auth-link a { color: #b28b50; }
+        .auth-error {
+            color: #b42318;
+            margin: 10px 0;
+        }
+        @media(max-width: 550px) {
+            .auth-container { margin: 30px 15px; padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <a href="{% url 'home' %}" class="logo">Darna<span>.</span></a>
+        <a href="{% url 'home' %}" class="nav-button">Accueil</a>
+    </header>
+
+    <main class="auth-container">
+        <h1>Créer un compte</h1>
+        <p class="auth-description">
+            Rejoignez Darna et découvrez notre collection.
+        </p>
+
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="auth-error">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            {% for field in form %}
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+
+                {% if field.help_text %}
+                    <div>{{ field.help_text|safe }}</div>
+                {% endif %}
+
+                {% for error in field.errors %}
+                    <p class="auth-error">{{ error }}</p>
+                {% endfor %}
+            {% endfor %}
+
+            <button type="submit" class="auth-button">
+                Créer mon compte
+            </button>
+        </form>
+
+        <p class="auth-link">
+            Déjà inscrit ?
+            <a href="{% url 'login' %}">Se connecter</a>
+        </p>
+    </main>
+</body>
+</html>
