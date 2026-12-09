@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Résultat du paiement - Darna</title>
+</head>
+<body>
+    <main style="max-width:600px;margin:60px auto;padding:25px;font-family:Arial,sans-serif;text-align:center;">
+        <h1>DARNA</h1>
+        <h2>Résultat du paiement</h2>
+
+        <p>Commande : #{{ order.id }}</p>
+        <p>Montant : {{ order.total_price }} TND</p>
+
+        {% if order.payment_status == "paid" %}
+            <h3>Paiement confirmé</h3>
+            <p>Votre paiement de test a été accepté.</p>
+        {% elif order.payment_status == "pending" %}
+            <h3>Paiement en attente</h3>
+            <p>Le paiement n'est pas encore confirmé.</p>
+        {% else %}
+            <h3>Paiement non effectué</h3>
+            <p>La transaction a échoué ou a été abandonnée.</p>
+        {% endif %}
+    </main>
+</body>
+</html>

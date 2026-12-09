@@ -1,0 +1,86 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commande confirmée | Darna</title>
+    <link rel="stylesheet" href="{% static 'store/style.css' %}">
+    <style>
+        .success-container {
+            max-width: 650px;
+            margin: 100px auto;
+            padding: 40px 25px;
+            text-align: center;
+            background: #fff;
+            border-radius: 14px;
+        }
+
+        .success-icon {
+            font-size: 65px;
+            color: #26734d;
+        }
+
+        .success-container h1 {
+            color: #173f35;
+        }
+
+        .order-number {
+            background: #f5f1e8;
+            padding: 15px;
+            margin: 25px 0;
+            border-radius: 8px;
+            font-size: 20px;
+        }
+
+        .success-container a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 25px;
+            background: #173f35;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="success-container">
+
+    <div class="success-icon">✓</div>
+
+    <h1>Merci pour votre commande !</h1>
+
+    <p>Votre commande a été enregistrée avec succès.</p>
+
+    <div class="order-number">
+        Numéro de commande :
+        <strong>#{{ order.id }}</strong>
+    </div>
+
+    <p>
+        Nom : {{ order.first_name }} {{ order.last_name }}
+    </p>
+
+    <p>
+        Total : {{ order.total_price|floatformat:3 }} DT
+    </p>
+
+    <p>
+        Paiement : Paiement à la livraison
+    </p>
+
+    <p>
+        Nous vous contacterons pour confirmer votre livraison.
+    </p>
+
+    <a href="{% url 'home' %}">
+        Retour à l'accueil
+    </a>
+
+</div>
+
+</body>
+</html>

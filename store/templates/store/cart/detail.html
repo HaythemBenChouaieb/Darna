@@ -1,0 +1,179 @@
+
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon panier | Darna</title>
+    <link rel="stylesheet" href="{% static 'store/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="{% url 'home' %}" class="logo">Darna<span>.</span></a>
+
+    <nav>
+        <a href="{% url 'home' %}">Accueil</a>
+        <a href="{% url 'home' %}#products">Nos produits</a>
+    </nav>
+
+    <a href="{% url 'home' %}" class="nav-button">
+        Continuer mes achats
+    </a>
+</header>
+
+<main class="cart-container">
+
+    <div class="section-heading">
+        <p class="eyebrow">VOTRE SÉLECTION</p>
+        <h2>Mon panier</h2>
+    </div>
+
+    {% if messages %}
+        <div class="cart-messages">
+            {% for message in messages %}
+                <div class="cart-message {{ message.tags }}">
+                    <span>✓</span>
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if cart|length > 0 %}
+
+        <div class="cart-items">
+
+            {% for item in cart %}
+
+                <article class="cart-item">
+
+                    <div class="cart-item-image">
+                        {% if item.product.image %}
+                            <img src="{{ item.product.image.url }}"
+                                 alt="{{ item.product.name }}">
+                        {% else %}
+                            <span>Darna</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="cart-item-info">
+
+                        <p class="product-category">
+                            {{ item.product.category.name }}
+                        </p>
+
+                        <h3>{{ item.product.name }}</h3>
+
+                        <form method="post"
+                              action="{% url 'cart_update_size' item.key %}"
+                              class="cart-edit-form">
+
+                            {% csrf_token %}
+
+                            <label for="size-{{ forloop.counter }}">
+                                Taille :
+                            </label>
+
+                            <select name="size"
+                                    id="size-{{ forloop.counter }}"
+                                    required>
+
+                                {% for size in item.sizes %}
+                                    <option value="{{ size }}"
+                                        {% if size == item.size %}selected{% endif %}>
+                                        {{ size }}
+                                    </option>
+                                {% endfor %}
+
+                            </select>
+
+                            <button type="submit" class="edit-button">
+                                Modifier
+                            </button>
+
+                        </form>
+
+                        {% if item.color %}
+                            <p>Couleur : {{ item.color }}</p>
+                        {% endif %}
+
+                        <p>Quantité : {{ item.quantity }}</p>
+
+                        <strong class="cart-product-price">
+                            {{ item.total_price|floatformat:3 }} DT
+                        </strong>
+
+                        <form method="post"
+                              action="{% url 'cart_remove' item.key %}">
+                            {% csrf_token %}
+
+                            <button type="submit" class="remove-button">
+                                Supprimer
+                            </button>
+                        </form>
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="cart-summary">
+
+            <h3>Résumé de la commande</h3>
+
+            <div class="cart-total">
+                <span>Total :</span>
+                <strong>
+                    {{ cart.get_total_price|floatformat:3 }} DT
+                </strong>
+            </div>
+
+            <p>
+                Les frais de livraison seront calculés ultérieurement.
+            </p>
+
+            <div class="cart-actions">
+
+    <a href="{% url 'checkout' %}" class="primary-button">
+        Passer à la commande
+    </a>
+
+    <a href="{% url 'home' %}" class="secondary-button">
+        Continuer mes achats
+    </a>
+
+</div>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-cart">
+            <h3>Votre panier est vide</h3>
+
+            <p>
+                Découvrez notre collection traditionnelle tunisienne.
+            </p>
+
+            <a href="{% url 'home' %}#products" class="primary-button">
+                Découvrir nos produits
+            </a>
+        </div>
+
+    {% endif %}
+
+</main>
+
+<footer>
+    <a href="{% url 'home' %}" class="logo">Darna<span>.</span></a>
+    <p>© 2026 Darna — Mode traditionnelle tunisienne.</p>
+</footer>
+
+</body>
+</html>

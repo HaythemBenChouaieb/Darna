@@ -1,0 +1,144 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }} | Darna</title>
+    <link rel="stylesheet" href="{% static 'store/style.css' %}">
+</head>
+<body>
+
+    {% if messages %}
+    <div class="messages-container">
+        {% for message in messages %}
+            <div class="cart-message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+<header class="navbar">
+    <a href="{% url 'home' %}" class="logo">Darna<span>.</span></a>
+
+    <nav>
+        <a href="{% url 'home' %}">Accueil</a>
+        <a href="{% url 'home' %}#categories">Catégories</a>
+        <a href="{% url 'home' %}#products">Nos produits</a>
+    </nav>
+
+    <a href="{% url 'home' %}" class="nav-button">Retour</a>
+</header>
+
+<main class="detail-container">
+
+    <a href="{% url 'home' %}#products" class="back-link">
+        ← Retour aux produits
+    </a>
+
+    <div class="detail-grid">
+
+        <div class="detail-image">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <div class="image-placeholder">
+                    <span>Darna</span>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="detail-info">
+
+            <p class="product-category">
+                {{ product.category.name }}
+            </p>
+
+            <h1>{{ product.name }}</h1>
+
+            <p class="detail-description">
+                {{ product.description }}
+            </p>
+
+            <p class="detail-price">
+                {{ product.price|floatformat:3 }} DT
+            </p>
+
+            <p class="detail-stock">
+                {{ product.stock }} disponible(s)
+            </p>
+
+
+{% if messages %}
+    {% for message in messages %}
+        <p class="cart-message">{{ message }}</p>
+    {% endfor %}
+{% endif %}
+
+<form method="post" action="{% url 'cart_add' product.id %}">
+    {% csrf_token %}
+
+    {% if sizes %}
+        <div class="detail-option">
+            <label for="size">Taille</label>
+            <select id="size" name="size" required>
+                {% for size in sizes %}
+                    <option value="{{ size }}">{{ size }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    {% endif %}
+
+    {% if colors %}
+        <div class="detail-option">
+            <label for="color">Couleur</label>
+            <select id="color" name="color" required>
+                {% for color in colors %}
+                    <option value="{{ color }}">{{ color }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    {% endif %}
+
+    <div class="detail-option">
+        <label for="quantity">Quantité</label>
+        <input
+            type="number"
+            id="quantity"
+            name="quantity"
+            value="1"
+            min="1"
+            max="{{ product.stock }}"
+            required
+        >
+    </div>
+
+    {% if product.stock > 0 %}
+        <button type="submit" class="nav-button">
+            Ajouter au panier
+        </button>
+    {% else %}
+        <button type="button" class="nav-button" disabled>
+            Rupture de stock
+        </button>
+    {% endif %}
+</form>
+
+
+            <p class="detail-note">
+                L'élégance tunisienne, chez vous.
+            </p>
+
+        </div>
+    </div>
+
+</main>
+
+<footer>
+    <a href="{% url 'home' %}" class="logo">Darna<span>.</span></a>
+    <p>© 2026 Darna — Mode traditionnelle tunisienne.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Paiement Darna</title>
+</head>
+<body>
+    <main style="max-width:600px;margin:60px auto;padding:25px;font-family:Arial,sans-serif;text-align:center;">
+        <h1>DARNA</h1>
+        <h2>Paiement par carte</h2>
+
+        <p><strong>Simulation de paiement – environnement de test</strong></p>
+        <p>Commande : #{{ order.id }}</p>
+        <p>Référence : {{ order.payment_reference }}</p>
+        <h2>Montant : {{ order.total_price }} TND</h2>
+
+        <p>Aucune donnée bancaire réelle ne doit être saisie sur cette page.</p>
+
+        {% if order.payment_status == "pending" and order.status == "validated" %}
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" name="decision" value="accept">
+                    Simuler un paiement accepté
+                </button>
+                <button type="submit" name="decision" value="decline">
+                    Simuler un paiement refusé
+                </button>
+                <button type="submit" name="decision" value="abandon">
+                    Abandonner le paiement
+                </button>
+            </form>
+        {% else %}
+            <p>Cette commande n'est plus en attente de paiement.</p>
+        {% endif %}
+    </main>
+</body>
+</html>

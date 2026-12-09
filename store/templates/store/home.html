@@ -1,0 +1,142 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Darna | Mode Traditionnelle Tunisienne</title>
+    <link rel="stylesheet" href="{% static 'store/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="{% url 'home' %}" class="logo">Darna<span>.</span></a>
+
+    <nav>
+        <a href="{% url 'home' %}">Accueil</a>
+        <a href="#categories">Catégories</a>
+        <a href="#products">Nos produits</a>
+    </nav>
+
+    <a href="#products" class="nav-button">Découvrir</a>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-content">
+            <p class="eyebrow">L'ÉLÉGANCE DE NOTRE PATRIMOINE</p>
+
+            <h1>La tradition tunisienne,
+                <span>avec élégance.</span>
+            </h1>
+
+            <p class="hero-description">
+                Découvrez une collection authentique de vêtements
+                traditionnels tunisiens, où le patrimoine rencontre
+                l'élégance moderne.
+            </p>
+
+            <a href="#products" class="primary-button">
+                Découvrir la collection
+            </a>
+        </div>
+
+        <div class="hero-decoration">
+            <span>تونس</span>
+            <p>Tradition & Élégance</p>
+        </div>
+    </section>
+
+    <section class="categories section" id="categories">
+        <div class="section-heading">
+            <p class="eyebrow">EXPLOREZ NOTRE UNIVERS</p>
+            <h2>Nos catégories</h2>
+        </div>
+
+        <div class="category-list">
+            {% for category in categories %}
+                <div class="category-card">
+                    <h3>{{ category.name }}</h3>
+                    <p>
+                        {{ category.description|default:"Découvrez notre collection." }}
+                    </p>
+                </div>
+            {% empty %}
+                <p>Aucune catégorie disponible pour le moment.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="products section" id="products">
+        <div class="section-heading">
+            <p class="eyebrow">NOTRE SÉLECTION</p>
+            <h2>Nos produits</h2>
+            <p>Des pièces traditionnelles choisies avec soin.</p>
+        </div>
+
+        <div class="product-grid">
+
+{% for product in products %}
+    <a href="{% url 'product_detail' product.id %}" class="product-card-link">
+        <article class="product-card">
+
+            <div class="product-image">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% else %}
+                    <div class="image-placeholder">
+                        <span>Darna</span>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="product-info">
+                <p class="product-category">
+                    {{ product.category.name }}
+                </p>
+
+                <h3>{{ product.name }}</h3>
+
+                <p class="product-description">
+                    {{ product.description|truncatewords:15 }}
+                </p>
+
+                <div class="product-bottom">
+                    <strong>{{ product.price|floatformat:3 }} DT</strong>
+                    <span>{{ product.stock }} disponible(s)</span>
+                </div>
+            </div>
+
+        </article>
+    </a>
+{% empty %}
+    <p class="empty-products">
+        Nos produits seront bientôt disponibles.
+    </p>
+{% endfor %}
+
+        </div>
+    </section>
+
+    <section class="contact-banner">
+        <p>LE CHARME DE L'AUTHENTICITÉ</p>
+
+        <h2>
+            La beauté de notre tradition mérite d'être portée.
+        </h2>
+
+        <a href="#products" class="primary-button">
+            Explorer Darna
+        </a>
+    </section>
+</main>
+
+<footer>
+    <a href="{% url 'home' %}" class="logo">Darna<span>.</span></a>
+
+    <p>© 2026 Darna — Mode traditionnelle tunisienne.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,195 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Darna</title>
+    <link rel="stylesheet" href="{% static 'store/style.css' %}">
+    <style>
+        .checkout-container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 30px;
+        }
+
+        .checkout-section {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .checkout-section h2 {
+            color: #173f35;
+            margin-bottom: 20px;
+        }
+
+        .checkout-form input {
+            width: 100%;
+            padding: 13px;
+            margin: 8px 0 16px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        .checkout-form label {
+            font-weight: 600;
+        }
+
+        .checkout-button {
+            width: 100%;
+            padding: 15px;
+            background: #173f35;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .checkout-button:hover {
+            background: #245c4c;
+        }
+
+        .checkout-product {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .checkout-total {
+            font-size: 20px;
+            font-weight: bold;
+            color: #173f35;
+            margin-top: 20px;
+        }
+
+        .payment-option {
+            background: #f8f5ed;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        @media(max-width: 768px) {
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="checkout-container">
+
+    <h1>Finaliser votre commande</h1>
+    <p>Veuillez remplir vos informations pour confirmer votre commande.</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <div class="checkout-layout">
+
+        <div>
+
+            <form method="POST" class="checkout-form">
+                {% csrf_token %}
+
+                <div class="checkout-section">
+                    <h2>Informations personnelles</h2>
+
+                    <label>Prénom *</label>
+                    <input type="text" name="first_name" required>
+
+                    <label>Nom *</label>
+                    <input type="text" name="last_name" required>
+
+                    <label>Email *</label>
+                    <input type="email" name="email" required>
+
+                    <label>Téléphone *</label>
+                    <input type="tel" name="phone" required>
+                </div>
+
+                <div class="checkout-section">
+                    <h2>Adresse de livraison</h2>
+
+                    <label>Adresse *</label>
+                    <input type="text" name="address" required>
+
+                    <label>Ville *</label>
+                    <input type="text" name="city" required>
+
+                    <label>Code postal</label>
+                    <input type="text" name="postal_code">
+                </div>
+
+                <div class="checkout-section">
+    <h2>Mode de paiement</h2>
+
+    <div class="payment-option">
+        <label>
+            <input type="radio" name="payment_method" value="cash" checked>
+            Paiement à la livraison
+        </label>
+        <p>Payez votre commande à la réception.</p>
+    </div>
+
+    <div class="payment-option" style="margin-top: 12px;">
+        <label>
+            <input type="radio" name="payment_method" value="card">
+            Carte bancaire
+        </label>
+        <p>Paiement par carte bancaire en mode simulation (test).</p>
+    </div>
+</div>
+
+                <button type="submit" class="checkout-button">
+                    Confirmer ma commande
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="checkout-section">
+            <h2>Résumé de la commande</h2>
+
+            {% for item in cart_items %}
+                <div class="checkout-product">
+                    <div>
+                        <strong>{{ item.product.name }}</strong>
+                        <p>Quantité : {{ item.quantity }}</p>
+                        <p>Taille : {{ item.size|default:"Non spécifiée" }}</p>
+                        <p>Couleur : {{ item.color|default:"Non spécifiée" }}</p>
+                    </div>
+
+                    <strong>{{ item.total_price }} DT</strong>
+                </div>
+            {% endfor %}
+
+            <div class="checkout-total">
+                Total : {{ cart.get_total_price }} DT
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
